@@ -1,0 +1,31 @@
+# ─────────────────────────────────────────────
+#  Face Recognition Project — Settings
+# ─────────────────────────────────────────────
+#  Edit these values to tune the system without
+#  touching any Python source code.
+# ─────────────────────────────────────────────
+
+camera:
+  source: 0           # 0 = default webcam | 1 = external | "rtsp://..." = IP cam
+  width:  1280
+  height: 720
+
+detection:
+  model:     hog      # hog = CPU (fast) | cnn = GPU (accurate, needs CUDA)
+  scale:     0.5      # resize frame before detection: 0.25 fast ↔ 0.75 accurate
+  every_n:   3        # run detection every N frames (higher = faster video, less responsive)
+  tolerance: 0.5      # face match threshold: 0.4 strict ↔ 0.6 lenient
+
+preprocessing:
+  equalize_lighting: true   # recommended for indoor / dim environments
+
+paths:
+  known_faces: data/known_faces
+  encodings:   data/encodings.pkl
+  db:          data/recognition_log.db
+  snapshots:   data/snapshots
+
+web:
+  host: 0.0.0.0
+  port: 5000
+  debug: false

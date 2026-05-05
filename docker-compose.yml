@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  face-recognition:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data/known_faces:/app/data/known_faces
+      - ./data/snapshots:/app/data/snapshots
+      - ./data/encodings.pkl:/app/data/encodings.pkl
+      - ./data/recognition_log.db:/app/data/recognition_log.db
+    devices:
+      - /dev/video0:/dev/video0   # Linux webcam (remove on Mac/Windows)
+    restart: unless-stopped

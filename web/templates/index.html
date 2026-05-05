@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Face Recognition — Live Feed</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="dot"></span>
+      Face Recognition System
+    </div>
+    <div id="status" class="status connected">Live</div>
+  </header>
+
+  <main>
+    <section class="stream-section">
+      <div class="stream-wrapper">
+        <img id="stream" src="/video_feed" alt="Live camera feed"
+             onerror="handleStreamError()"/>
+        <div id="overlay-msg" class="overlay-msg" style="display:none">
+          Stream unavailable
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card">
+        <h2>Recent detections</h2>
+        <ul id="events-list" class="events-list">
+          <li class="placeholder">Loading...</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Visit summary</h2>
+        <table id="summary-table">
+          <thead>
+            <tr><th>Name</th><th>Visits</th><th>Avg %</th></tr>
+          </thead>
+          <tbody id="summary-body">
+            <tr><td colspan="3" class="placeholder">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
